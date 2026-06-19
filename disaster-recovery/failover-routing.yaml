@@ -1,0 +1,32 @@
+# AWS Route53 Active-Passive Multi-Region DNS Failover routing policy configuration specification
+
+HealthCheckConfig:
+  IPAddress: "" # Leave blank if using FQDN
+  Port: 80
+  Type: HTTP
+  ResourcePath: "/health"
+  FullyQualifiedDomainName: "supplychain.ops.company.com"
+  RequestInterval: 30
+  FailureThreshold: 3
+
+PrimaryRoutingPolicy:
+  HostedZoneId: "Z3M3LXXXXXX"
+  Name: "supplychain.ops.company.com"
+  Type: "A"
+  SetIdentifier: "primary-us-east-1"
+  Failover: "PRIMARY"
+  AliasTarget:
+    HostedZoneId: "Z35SXDOTRQ7X7K" # ALB Hosted Zone ID
+    DNSName: "primary-loadbalancer-123456789.us-east-1.elb.amazonaws.com"
+    EvaluateTargetHealth: true
+
+SecondaryRoutingPolicy:
+  HostedZoneId: "Z3M3LXXXXXX"
+  Name: "supplychain.ops.company.com"
+  Type: "A"
+  SetIdentifier: "secondary-us-west-2"
+  Failover: "SECONDARY"
+  AliasTarget:
+    HostedZoneId: "Z1H1FL5HABSF5" # Backup region ALB Zone ID
+    DNSName: "backup-loadbalancer-987654321.us-west-2.elb.amazonaws.com"
+    EvaluateTargetHealth: true

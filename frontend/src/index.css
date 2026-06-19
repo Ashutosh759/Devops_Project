@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans bg-brand-bg text-brand-text antialiased overflow-x-hidden;
+  }
+}
+
+/* Custom scrollbars for data dense display */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0F19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #243049;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B4E75;
+}
+
+/* Data dense input field styles */
+.dense-input {
+  @apply bg-[#161D30] border border-[#243049] text-sm text-brand-text px-3 py-1.5 rounded focus:outline-none focus:border-[#3b82f6] transition-colors duration-150;
+}
+
+.dense-label {
+  @apply text-xs font-semibold text-brand-muted uppercase tracking-wider mb-1 block;
+}
+
+/* High density control tower buttons */
+.dense-btn-primary {
+  @apply bg-blue-600 hover:bg-blue-700 text-brand-text text-xs font-semibold px-3 py-1.5 rounded transition-colors duration-150 flex items-center justify-center gap-1.5 cursor-pointer;
+}
+
+.dense-btn-secondary {
+  @apply bg-brand-card hover:bg-[#202a45] text-brand-text border border-brand-border text-xs font-semibold px-3 py-1.5 rounded transition-colors duration-150 flex items-center justify-center gap-1.5 cursor-pointer;
+}

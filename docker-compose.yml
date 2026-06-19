@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # MongoDB Service Database
+  mongodb:
+    image: mongo:7.0
+    container_name: gsv-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - gsv-network
+
+  # Express API Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gsv-backend
+    ports:
+      - "5002:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://mongodb:27017/supply-chain
+      - JWT_SECRET=super_secret_jwt_sign_key_9901_ops_command
+      - NODE_ENV=production
+    depends_on:
+      - mongodb
+    networks:
+      - gsv-network
+
+  # Nginx served React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: gsv-frontend
+    ports:
+      - "3002:80"
+    depends_on:
+      - backend
+    networks:
+      - gsv-network
+
+volumes:
+  mongo-data:
+
+networks:
+  gsv-network:
+    driver: bridge
